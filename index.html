@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>サーバ移行お打合せ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        body { font-family: 'Inter', 'Noto Sans JP', sans-serif; }
+        .section-header { position: relative; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        .section-header::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 3rem; background-color: #0284c7; border-radius: 3px; }
+        .table-row-hover:hover { background-color: #f0f9ff; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 py-10">
+
+    <div class="max-w-5xl mx-auto bg-white shadow-lg rounded-xl overflow-hidden">
+        
+        <header class="bg-slate-900 text-white p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold mb-2">サーバ移行お打合せ</h1>
+                    <p class="text-slate-300 text-lg">オンプレミスVMware環境からホスティングサービスへの移行プロジェクト</p>
+                </div>
+                <div class="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700 min-w-max shadow-inner">
+                    <span class="text-slate-400 text-xs block mb-0.5"><i class="far fa-calendar-alt mr-1"></i>打合せ日</span>
+                    <span class="text-white font-bold tracking-wide text-lg">2026年7月6日（月）</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-12">
+            
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-building text-sky-600"></i> 1. 背景・目的
+                </h2>
+                <div class="bg-sky-50 border-l-4 border-sky-500 p-4 rounded text-slate-700 mb-6 shadow-sm">
+                    <p class="mb-2">現在オンプレミス環境で稼働している仮想化基盤の老朽化、およびゲストOSのサポート期限切れに伴い、システムの安定稼働とセキュリティの確保を目的として、データセンター（ホスティングサービス）への移行を実施いたします。</p>
+                    <p>既存の専用線（L2接続）を活用し、IPアドレス体系を変更せずにシームレスな移行を目指します。</p>
+                    
+                    <div class="mt-4 p-3 bg-rose-50 border border-rose-200 rounded text-rose-800 text-sm flex items-start gap-2 shadow-sm">
+                        <i class="fas fa-exclamation-circle mt-0.5 text-rose-600"></i>
+                        <div>
+                            <strong>【重要】Windows Server 2016 のサポート終了について</strong><br>
+                            全対象サーバで稼働中の Windows Server 2016 は、<strong>2027年1月12日</strong> をもってマイクロソフト社の延長サポートが終了します。<br>
+                            以降はセキュリティ更新プログラムが提供されず重大なリスクとなるため、本プロジェクトでの最新OS（Windows Server 2025等）への移行はセキュリティ担保の観点からも急務となります。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 bg-white p-6 border border-slate-200 rounded-lg shadow-sm">
+                    <div class="flex flex-col items-center p-4 bg-slate-50 rounded-lg w-full md:w-1/3 border-2 border-slate-300 border-dashed">
+                        <div class="text-slate-500 mb-2 font-bold text-lg">現行環境</div>
+                        <i class="fas fa-server text-4xl text-slate-400 mb-3"></i>
+                        <div class="text-center font-semibold text-slate-700">オンプレミス仮想基盤<br>(VMware)</div>
+                        <div class="mt-3 flex flex-wrap justify-center gap-1">
+                            <span class="text-xs bg-rose-100 text-rose-700 px-2 py-1 rounded">基盤老朽化</span>
+                            <span class="text-xs bg-rose-100 text-rose-700 px-2 py-1 rounded">OSサポート切れ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center w-full md:w-1/4 py-4 md:py-0">
+                        <div class="text-sm font-bold text-sky-600 mb-1">専用線 (L2接続)</div>
+                        <div class="flex items-center w-full">
+                            <div class="h-1 bg-sky-300 flex-grow rounded-l"></div>
+                            <i class="fas fa-chevron-right text-sky-500 mx-2 text-xl"></i>
+                            <div class="h-1 bg-sky-300 flex-grow rounded-r"></div>
+                        </div>
+                        <div class="text-xs text-slate-500 mt-1 font-semibold bg-white px-2">IPアドレス体系 維持</div>
+                    </div>
+                    
+                    <div class="flex flex-col items-center p-4 bg-sky-50 rounded-lg w-full md:w-1/3 border-2 border-sky-300 shadow-sm">
+                        <div class="text-sky-700 mb-2 font-bold text-lg">移行後</div>
+                        <i class="fas fa-server text-4xl text-sky-500 mb-3"></i>
+                        <div class="text-center font-semibold text-slate-800">ホスティングサービス<br>(データセンター)</div>
+                        <div class="mt-3 flex flex-wrap justify-center gap-1">
+                            <span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded">安定稼働</span>
+                            <span class="text-xs bg-teal-100 text-teal-700 px-2 py-1 rounded">最新OS (2025)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-server text-sky-600"></i> 2. 移行対象サーバ
+                </h2>
+                <div class="overflow-x-auto shadow-sm rounded-lg border border-slate-200">
+                    <table class="w-full text-left border-collapse min-w-max bg-white">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="p-3 border-b-2 border-slate-200 font-bold">サーバ名</th>
+                                <th class="p-3 border-b-2 border-slate-200 font-bold">主な用途・特徴</th>
+                                <th class="p-3 border-b-2 border-slate-200 font-bold">現状OS</th>
+                                <th class="p-3 border-b-2 border-slate-200 font-bold text-sky-700">移行後OS</th>
+                                <th class="p-3 border-b-2 border-slate-200 font-bold text-sky-700">移行後スペック<br><span class="text-xs font-normal">(vCPU / メモリ / HDD)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-slate-200 table-row-hover">
+                                <td class="p-3 font-semibold text-slate-800">事務AD プライマリ<br><span class="text-xs text-slate-500">（兼 ファイルサーバ）</span></td>
+                                <td class="p-3 text-slate-600 text-sm">現在ホスティング上で稼働中だがOSが古いため再構築。<br>iSCSI接続によるNASマウントを利用中。</td>
+                                <td class="p-3 text-slate-600">Win Server 2016</td>
+                                <td class="p-3 font-bold text-sky-600">Win Server 2025</td>
+                                <td class="p-3 text-slate-700 text-sm">2コア / 8GB / 100GB</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 table-row-hover">
+                                <td class="p-3 font-semibold text-slate-800">事務AD セカンダリ</td>
+                                <td class="p-3 text-slate-600 text-sm">プライマリ再構築に合わせ、セカンダリも移行・再構築。</td>
+                                <td class="p-3 text-slate-600">Win Server 2016</td>
+                                <td class="p-3 font-bold text-sky-600">Win Server 2025</td>
+                                <td class="p-3 text-slate-700 text-sm">2コア / 8GB / 100GB</td>
+                            </tr>
+                            <tr class="border-b border-slate-200 table-row-hover">
+                                <td class="p-3 font-semibold text-slate-800">WSUS 兼 CADライセンス</td>
+                                <td class="p-3 text-slate-600 text-sm">WSUSはFeatureUpdate制御のみ（月次パッチ管理は非実施）。</td>
+                                <td class="p-3 text-slate-600">Win Server 2016</td>
+                                <td class="p-3 font-bold text-sky-600">Win Server 2025</td>
+                                <td class="p-3 text-slate-700 text-sm">2コア / 8GB / <span class="font-bold text-rose-600 bg-rose-100 px-1 rounded">要確認</span></td>
+                            </tr>
+                            <tr class="border-b border-slate-200 table-row-hover">
+                                <td class="p-3 font-semibold text-slate-800">SS1 サーバ</td>
+                                <td class="p-3 text-slate-600 text-sm">資産管理ソフトウェア。</td>
+                                <td class="p-3 text-slate-600">Win Server 2016</td>
+                                <td class="p-3 font-bold text-sky-600">Win Server 2025</td>
+                                <td class="p-3 text-slate-700 text-sm">4コア / 8GB / <span class="font-bold text-rose-600 bg-rose-100 px-1 rounded">要確認</span></td>
+                            </tr>
+                            <tr class="border-b border-slate-200 table-row-hover">
+                                <td class="p-3 font-semibold text-slate-800">発券機 サーバ</td>
+                                <td class="p-3 text-slate-600 text-sm">発券システム。</td>
+                                <td class="p-3 text-slate-600">Win Server 2016</td>
+                                <td class="p-3 font-bold text-sky-600">Win Server 2025</td>
+                                <td class="p-3 text-slate-700 text-sm">2コア / 16GB / 250GB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-users-cog text-sky-600"></i> 3. 役割分担
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 rounded-lg p-5 bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-bold text-slate-800 mb-3 border-b pb-2 flex items-center gap-2">
+                            <i class="fas fa-building text-slate-400"></i> 弊社（システム管理者）作業
+                        </h3>
+                        <ul class="list-disc list-inside text-slate-700 space-y-2 text-sm">
+                            <li>全対象サーバのOS構築</li>
+                            <li>事務AD（プライマリ・セカンダリ）のアプリケーション構築・移行</li>
+                            <li>ファイルサーバ（iSCSIマウント）の設定・移行</li>
+                            <li>WSUS 兼 CAD管理サーバのアプリケーション構築・移行</li>
+                        </ul>
+                    </div>
+                    <div class="border border-slate-200 rounded-lg p-5 bg-white shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="font-bold text-slate-800 mb-3 border-b pb-2 flex items-center gap-2">
+                            <i class="fas fa-handshake text-slate-400"></i> 各ベンダー様作業
+                        </h3>
+                        <ul class="list-disc list-inside text-slate-700 space-y-3 text-sm">
+                            <li><strong>SS1サーバ:</strong><br>アプリケーション構築・移行 <span class="text-sky-600 font-semibold">（DOS社）</span></li>
+                            <li><strong>発券機サーバ:</strong><br>アプリケーション構築・移行 <span class="text-sky-600 font-semibold">（データシステム社 / お客様手配）</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-sky-600"></i> 4. 概要スケジュール
+                </h2>
+                
+                <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center font-bold text-xl">1</div>
+                            <div class="flex-grow">
+                                <h3 class="font-bold text-slate-800 text-lg">OS構築フェーズ <span class="ml-2 text-sm font-normal text-slate-500 bg-slate-100 px-2 py-1 rounded">期間: 約2週間</span></h3>
+                                <p class="text-sm text-slate-600 mt-1">弊社にて全対象サーバのWindows Server 2025 基本OS構築および初期設定を実施。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center font-bold text-xl">2</div>
+                            <div class="flex-grow">
+                                <h3 class="font-bold text-slate-800 text-lg">アプリケーション構築フェーズ <span class="ml-2 text-sm font-normal text-slate-500 bg-slate-100 px-2 py-1 rounded">期間: 約1ヶ月</span></h3>
+                                <p class="text-sm text-slate-600 mt-1">各担当ベンダーにてアプリケーションのインストールおよび設定を実施。</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-sky-600 text-white rounded-full flex items-center justify-center font-bold text-xl">3</div>
+                            <div class="flex-grow">
+                                <h3 class="font-bold text-slate-800 text-lg">本番移行・切り替え作業</h3>
+                                <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                                        <span class="text-xs font-bold bg-amber-100 text-amber-700 px-2 py-1 rounded mr-2">休日 1日</span>
+                                        <span class="text-sm font-semibold text-slate-700">事務AD・ファイルサーバ</span>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded border border-slate-200">
+                                        <span class="text-xs font-bold bg-teal-100 text-teal-700 px-2 py-1 rounded mr-2">平日</span>
+                                        <span class="text-sm font-semibold text-slate-700">WSUS・SS1サーバ</span>
+                                    </div>
+                                    <div class="bg-slate-50 p-3 rounded border border-slate-200 md:col-span-2">
+                                        <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-1 rounded mr-2">別途調整</span>
+                                        <span class="text-sm font-semibold text-slate-700">発券機サーバ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-exchange-alt text-sky-600"></i> 5. 移行方法
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-slate-800 text-lg">事務AD・ファイルサーバ</h3>
+                            <span class="text-xs font-bold bg-amber-100 text-amber-700 px-2 py-1 rounded">休日作業</span>
+                        </div>
+                        <ol class="list-decimal list-inside text-sm text-slate-700 space-y-2 mb-4">
+                            <li>新ADサーバ(2025)を2台構築し、既存ドメインへ参加</li>
+                            <li>DC昇格およびFSMO役割の転送 (2016 ➔ 2025)</li>
+                            <li>旧ADを降格・停止後、新ADへ<strong>既存のIPアドレスを付け替え</strong></li>
+                            <li>iSCSIで既存NASへ接続</li>
+                        </ol>
+                        <div class="bg-amber-50 border border-amber-200 p-3 rounded text-xs text-amber-800">
+                            <strong>【重要】ファイルアクセス権と共有パスの引き継ぎについて</strong><br>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li><strong>アクセス権（NTFS）:</strong> 同一ドメインへ移行するため、ユーザのSIDが維持されNAS上の権限はそのまま引き継がれます。</li>
+                                <li><strong>共有パス（\\ホスト名\～）:</strong> 移行期間中は新旧で別ホスト名になります。旧AD降格・停止後に新ADのホスト名を変更（リネーム）するか、DNSの別名（CNAME）設定で以前と同じパスでアクセス可能にします。</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-slate-800 text-lg">WSUS 兼 CADライセンス</h3>
+                            <span class="text-xs font-bold bg-teal-100 text-teal-700 px-2 py-1 rounded">平日作業</span>
+                        </div>
+                        <ul class="list-disc list-inside text-sm text-slate-700 space-y-2">
+                            <li>新サーバにWSUSロールをインストール</li>
+                            <li>メタデータ等を移行ツールにて新サーバへインポート</li>
+                            <li>サーバIPを現状のIPに変更（クライアント側は再設定なしで認識可能）</li>
+                            <li>CADベンダ指定のライセンス管理ポートの開放確認</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-slate-800 text-lg">SS1サーバ</h3>
+                            <span class="text-xs font-bold bg-teal-100 text-teal-700 px-2 py-1 rounded">平日作業</span>
+                        </div>
+                        <p class="text-sm text-slate-700">OS構築後、DOS社が提供する手順書に基づき、アプリケーションのインストールおよびデータ移行を実施します。</p>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="font-bold text-slate-800 text-lg">発券機サーバ</h3>
+                            <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-1 rounded">別途調整</span>
+                        </div>
+                        <p class="text-sm text-slate-700">OS構築後、データシステム社と連携し、アプリケーションの構築・移行手順に沿って実施します。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-file-contract text-sky-600"></i> 6. 契約関連
+                </h2>
+                <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm flex items-start gap-4">
+                    <div class="text-3xl text-teal-500 mt-1">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-800 mb-2 text-lg">請求開始時期と並行稼働について</h3>
+                        <p class="text-slate-700 mb-3 text-sm">ホスティングサービスにおける新環境の利用料金は、<strong>「OS構築が完了した月」</strong>より請求開始となります。</p>
+                        <ul class="list-disc list-inside text-sm text-slate-700 bg-teal-50 p-4 rounded border border-teal-100 space-y-1">
+                            <li><strong>並行稼働期間の優遇措置:</strong> 移行に伴う新旧サーバの並行稼働について、<strong>1ヶ月以内であれば旧環境の維持に伴う追加料金は発生いたしません。</strong></li>
+                            <li>既存の料金のまま、安全に移行期間・並行稼働期間を設けることが可能です。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-bold text-slate-900 section-header flex items-center gap-2">
+                    <i class="fas fa-calendar-check text-sky-600"></i> 7. 課題・検討事項
+                </h2>
+                <div class="bg-white border-l-4 border-sky-500 rounded p-6 shadow-sm">
+                    <h3 class="font-bold text-slate-800 mb-3 text-lg">各サーバの本番移行日（切り替え日）の決定と調整</h3>
+                    <p class="text-slate-700 mb-5 text-sm">
+                        OS構築およびアプリケーション構築完了後に行う、本番システム切り替えの具体的な日程について、業務影響と新旧サーバの無料並行稼働期間（1ヶ月以内）を考慮し、協議の上で決定・調整を進める必要がございます。
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
+                                <i class="fas fa-key text-amber-600 w-4"></i> 事務AD・ファイル
+                            </h4>
+                            <p class="text-sm text-slate-600">原則<strong>休日（1日）</strong>での作業を想定しています。影響の少ない土日祝日の候補日をご検討いただきます。</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
+                                <i class="fas fa-tools text-teal-600 w-4"></i> WSUS・SS1
+                            </h4>
+                            <p class="text-sm text-slate-600"><strong>平日</strong>の作業を想定しています。実施時間帯（定時後や業務の閑散期など）の調整が必要です。</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded border border-slate-200">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2 flex items-center gap-1">
+                                <i class="fas fa-ticket-alt text-slate-500 w-4"></i> 発券機サーバ
+                            </h4>
+                            <p class="text-sm text-slate-600">アプリケーション構築を担当するデータシステム社との調整結果に基づき、最適な移行日（休日/平日）を決定いたします。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+</body>
+</html>
